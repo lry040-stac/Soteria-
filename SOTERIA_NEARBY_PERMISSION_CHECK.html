@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOTERIA Nearby Permission Check</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:620px;margin:32px auto;padding:20px;line-height:1.5;color:#222}
+button{font-size:18px;padding:14px 20px;border-radius:10px;border:0;background:#245b45;color:white}
+#result{margin-top:20px;padding:14px;background:#f1f4f2;border-radius:10px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<h1>SOTERIA Nearby Check</h1>
+<p>This is a small, separate test page. It does not change your SOTERIA master and does not save or send your location anywhere.</p>
+<p>Tap the button to see whether this website can ask your browser for location permission.</p>
+<button id="check">Check location permission</button>
+<div id="result" role="status">Waiting for you to tap the button.</div>
+<script>
+const out=document.getElementById('result');
+document.getElementById('check').addEventListener('click',()=>{
+  out.textContent='Checking…';
+  if(!window.isSecureContext){out.textContent='This page is not being treated as a secure website. Location permission cannot be requested here.';return;}
+  if(!navigator.geolocation){out.textContent='This browser does not provide location services.';return;}
+  navigator.geolocation.getCurrentPosition(
+    p=>{out.textContent='SUCCESS: Location permission worked. Your browser provided a location. The test does not store or send it.';},
+    e=>{const m={1:'Permission was denied. Check the site permission in Chrome.',2:'Your device could not determine its location. Check phone location settings.',3:'The location request timed out. Try again.'};out.textContent=(m[e.code]||'Location could not be checked.')+'\nBrowser message: '+e.message;},
+    {enableHighAccuracy:false,timeout:15000,maximumAge:60000}
+  );
+});
+</script>
+</body>
+</html>
