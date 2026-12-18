@@ -1,6 +1,6 @@
 <html lang="en">
 <head>
-<!-- v336 candidate: adds a separate practical Field Notes notebook, saved with the existing journal backup; v335 remains untouched. -->
+<!-- v337 candidate: separates the Field Notes notebook from the flex-based search controls, gives the writing area full width, and labels the journal-notes filter distinctly; v335 remains untouched. -->
 <!-- v334: Also remove the exact confirmed Dec 16 test discovery and its test photo when opening or restoring a journal; all other discoveries and data remain protected. -->
 <!-- v333: Archive and restore save visible journal controls before rerendering personal discoveries; if saving fails, the discovery action is paused. -->
 <!-- v332: Restore now accepts a backup that explicitly preserves unreadable personal-discovery data as raw text; it verifies that exact text and pauses discovery editing instead of failing the entire journal/photo restore. -->
@@ -10,7 +10,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="#102b49" name="theme-color"/>
-<title>SOTERIA FILES — Forgotten America · Version 336 FIELD NOTES CANDIDATE</title>
+<title>SOTERIA FILES — Forgotten America · Version 337 FIELD NOTES CANDIDATE</title>
 <style>
    :root{--navy:#102b49;--blue:#1e4d72;--sky:#d9e8f1;--paper:#f5f3ed;--ink:#182635;--muted:#617181;--gold:#d3a85d;--line:#d9e0e5}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -20,6 +20,7 @@ main{max-width:850px;margin:auto;padding:18px 14px 48px}.intro{background:white;
 .tools{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.tools input{flex:1;min-width:180px;padding:12px;border:1px solid #b9c7d1;border-radius:10px;font:inherit}.btn{border:0;border-radius:10px;padding:11px 13px;background:var(--navy);color:white;font-weight:650;font:inherit;cursor:pointer}.btn.alt{background:#e2eaf0;color:var(--navy);border:1px solid #c5d2dc}.section{font-size:1.05rem;color:var(--blue);letter-spacing:.08em;text-transform:uppercase;margin:24px 2px 10px}
 .card{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;margin:10px 0;box-shadow:0 2px 8px #102b490b}.card h3{margin:0 0 5px;color:var(--navy);font-size:1.18rem}.meta{font-size:.84rem;color:var(--muted);margin-bottom:9px}.card p{margin:8px 0}.facts{background:#f0f5f8;border-left:3px solid var(--gold);padding:9px 11px;border-radius:5px;margin:10px 0;font-size:.93rem}.links{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.links a{color:#174d73;font-weight:650;text-decoration:none;border:1px solid #c7d8e3;border-radius:9px;padding:8px 10px;font-size:.9rem}.links a:first-child{background:#174d73;color:#fff;border-color:#174d73;font-weight:750;padding:10px 14px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 5px #102b4926}.links a:first-child:focus-visible{outline:3px solid #d49a24;outline-offset:3px}.map-return-help{flex-basis:100%;margin:0 2px 2px;color:#526a7b;font-size:.82rem;line-height:1.4;background:#f7f9fb;border-left:3px solid #d49a24;border-radius:4px;padding:7px 9px}.personal{border-top:1px solid var(--line);margin-top:13px;padding-top:12px}.personal label{display:flex;gap:8px;align-items:center;font-weight:650}.personal textarea{width:100%;min-height:68px;margin-top:8px;border:1px solid #c5d2dc;border-radius:9px;padding:10px;font:inherit}.small{font-size:.8rem;color:var(--muted)}footer{margin-top:25px;color:var(--muted);font-size:.82rem;text-align:center}.hidden{display:none!important}
   
+.field-notes{display:block;width:100%;margin:14px 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}.field-notes textarea{display:block;width:100%;min-height:160px;margin:10px 0;border:1px solid #bdcbd5;border-radius:9px;padding:12px;font:inherit;line-height:1.45;resize:vertical}.field-notes h2{margin:0 0 7px;color:var(--navy)}
 /* Personal expansion tools */
 .add-place{background:#f3f7fa;border:1px solid #cbd9e3;border-radius:14px;padding:15px;margin:14px 0 18px}.add-place h2{margin:0 0 6px;color:var(--navy);font-size:1.12rem}.add-place p{margin:5px 0 10px}.add-grid{display:grid;grid-template-columns:1fr;gap:9px}.add-grid input,.add-grid textarea{box-sizing:border-box;width:100%;padding:10px;border:1px solid #bdccd7;border-radius:8px;font:inherit;background:white}.add-grid textarea{min-height:72px}.add-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.custom-tag{display:inline-block;background:#e8f0f5;color:#244c68;border-radius:20px;padding:3px 8px;font-size:.75rem;margin-bottom:6px}
 
@@ -205,7 +206,7 @@ main{max-width:850px;margin:auto;padding:18px 14px 48px}.intro{background:white;
 <strong>Keep the memories safe.</strong><br/>
 Visited places, trip notes, personal discoveries and attached photos are saved in the browser on this device. Tap <strong>Back up journal</strong> after trips to download a separate backup file. The backup includes the photos, so it may be a larger file. Keep a copy somewhere safe; use <strong>Restore backup</strong> if Jason changes phones or browsers.
 </section><nav aria-label="Guide section shortcuts" class="pulse-shortcuts">
-<a data-shortcut="notes" href="#tools">Field Notes</a>
+<a data-shortcut="notes" href="#fieldNotesSection">Write Field Notes</a>
 <a data-shortcut="history" href="#tools">History</a>
 <a data-shortcut="exploration" href="#destinations">Exploration</a>
 <a data-shortcut="trails" href="#tools">Trails</a>
@@ -228,9 +229,10 @@ Visited places, trip notes, personal discoveries and attached photos are saved i
 <button class="quick-chip clear-chip" data-query="" type="button">Show all</button>
 <button aria-pressed="false" class="quick-chip" id="unvisitedOnly" type="button">Show places not yet visited</button>
 <button aria-pressed="false" class="quick-chip" id="visitedOnly" type="button">Show places already visited</button>
-<button aria-pressed="false" class="quick-chip" id="notesOnly" type="button">Show places with journal notes</button>
+<button aria-pressed="false" class="quick-chip" id="notesOnly" type="button">Filter: destinations with journal notes</button>
 </div>
-<section class="intro" id="fieldNotesSection" aria-label="Field Notes"><h2>Field Notes — Jason’s travel notebook</h2><p>Save practical information Jason discovers along the way: parking locations, parking fees, trailer space, trail conditions, restrooms, water, and other useful details.</p><label for="fieldNotesText"><strong>Parking, trail conditions, and useful discoveries</strong></label><textarea id="fieldNotesText" data-field-notes="true" rows="7" maxlength="20000" placeholder="Example:\nFire tower trail — parking is on the east side; room for a trailer.\nRestrooms near the trailhead.\nTrail was muddy after rain."></textarea><p class="small" id="fieldNotesStatus">Field Notes save automatically on this device. Include the place name with each note. Use Back up journal to keep a separate copy.</p></section>
+</div>
+<section class="intro field-notes" id="fieldNotesSection" aria-label="Field Notes"><h2>Field Notes — Jason’s travel notebook</h2><p>Save practical information Jason discovers along the way: parking locations, parking fees, trailer space, trail conditions, restrooms, water, and other useful details.</p><label for="fieldNotesText"><strong>Parking, trail conditions, and useful discoveries</strong></label><textarea id="fieldNotesText" data-field-notes="true" rows="7" maxlength="20000" placeholder="Example:\nFire tower trail — parking is on the east side; room for a trailer.\nRestrooms near the trailhead.\nTrail was muddy after rain."></textarea><p class="small" id="fieldNotesStatus" aria-live="polite">Field Notes save automatically on this device. Include the place name with each note. Use Back up journal to keep a separate copy.</p></section>
 <section class="intro" id="favorite-tools" aria-label="Favorites and nearby favorites">
  <h2>⭐ Favorites</h2>
  <p>Save a place by tapping ☆ Add to Favorites on its destination card. Tap Show Favorites to find your saved places again, or Nearby Favorites to open driving directions in Google Maps. Use Remove to take a place off your list. Favorites are shown in the order saved—not closest first.</p>
@@ -248,7 +250,6 @@ Visited places, trip notes, personal discoveries and attached photos are saved i
     </button>
 <input accept="application/json" aria-label="Choose a SOTERIA journal backup file to restore" class="hidden" id="restoreFile" type="file"/>
 <p class="small" role="note">Before restoring: this replaces the journal on this device; it does not merge journals. Back up the current journal first if you want to keep anything saved here.</p>
-</div>
 <section aria-labelledby="add-place-title" class="add-place">
 <h2 id="add-place-title">Add Jason’s own discovery</h2>
 <p>Find a place that isn't in the guide? Add it here. Personal discoveries stay on this device and are included when the journal is backed up.</p>
@@ -6563,7 +6564,7 @@ document.getElementById('resetAllFilters').addEventListener('click',()=>{
  [unvisitedOnly,visitedOnly,notesOnly].forEach(button=>{button.setAttribute('aria-pressed','false');button.classList.remove('clear-chip')});
  unvisitedOnly.textContent='Show places not yet visited';
  visitedOnly.textContent='Show places already visited';
- notesOnly.textContent='Show places with journal notes';
+ notesOnly.textContent='Filter: destinations with journal notes';
  document.querySelectorAll('.quick-chip[data-query]').forEach(button=>button.classList.remove('clear-chip'));
  applyGuideFilters();
  document.getElementById('status').textContent='All destinations are showing — filters and search have been reset.';
@@ -6573,7 +6574,7 @@ document.getElementById('search').addEventListener('input',applyGuideFilters);
 document.addEventListener('input',e=>{if(e.target.matches('[data-note]')&&notesOnly.getAttribute('aria-pressed')==='true')applyGuideFilters()});
 unvisitedOnly.addEventListener('click',()=>{const active=visitedOnly.getAttribute('aria-pressed')!=='true';unvisitedOnly.setAttribute('aria-pressed',String(active));visitedOnly.setAttribute('aria-pressed','false');notesOnly.setAttribute('aria-pressed','false');notesOnly.textContent='Show places with journal notes';notesOnly.classList.remove('clear-chip');unvisitedOnly.textContent=active?'Showing places not yet visited · tap to show all':'Show places not yet visited';visitedOnly.textContent='Show places already visited';unvisitedOnly.classList.toggle('clear-chip',active);visitedOnly.classList.remove('clear-chip');applyGuideFilters();});
 visitedOnly.addEventListener('click',()=>{const active=visitedOnly.getAttribute('aria-pressed')!=='true';visitedOnly.setAttribute('aria-pressed',String(active));unvisitedOnly.setAttribute('aria-pressed','false');notesOnly.setAttribute('aria-pressed','false');notesOnly.textContent='Show places with journal notes';notesOnly.classList.remove('clear-chip');visitedOnly.textContent=active?'Showing places already visited · tap to show all':'Show places already visited';unvisitedOnly.textContent='Show places not yet visited';visitedOnly.classList.toggle('clear-chip',active);unvisitedOnly.classList.remove('clear-chip');applyGuideFilters();});
-notesOnly.addEventListener('click',()=>{const active=notesOnly.getAttribute('aria-pressed')!=='true';unvisitedOnly.setAttribute('aria-pressed','false');visitedOnly.setAttribute('aria-pressed','false');notesOnly.setAttribute('aria-pressed','false');unvisitedOnly.textContent='Show places not yet visited';visitedOnly.textContent='Show places already visited';notesOnly.textContent='Show places with journal notes';unvisitedOnly.classList.remove('clear-chip');visitedOnly.classList.remove('clear-chip');notesOnly.classList.remove('clear-chip');notesOnly.setAttribute('aria-pressed',String(active));notesOnly.textContent=active?'Showing places with journal notes · tap to show all':'Show places with journal notes';notesOnly.classList.toggle('clear-chip',active);applyGuideFilters();});
+notesOnly.addEventListener('click',()=>{const active=notesOnly.getAttribute('aria-pressed')!=='true';unvisitedOnly.setAttribute('aria-pressed','false');visitedOnly.setAttribute('aria-pressed','false');notesOnly.setAttribute('aria-pressed','false');unvisitedOnly.textContent='Show places not yet visited';visitedOnly.textContent='Show places already visited';notesOnly.textContent='Show places with journal notes';unvisitedOnly.classList.remove('clear-chip');visitedOnly.classList.remove('clear-chip');notesOnly.classList.remove('clear-chip');notesOnly.setAttribute('aria-pressed',String(active));notesOnly.textContent=active?'Showing destinations with journal notes · tap to clear':'Filter: destinations with journal notes';notesOnly.classList.toggle('clear-chip',active);applyGuideFilters();});
 document.querySelectorAll('.quick-chip:not(#notesOnly)').forEach(button=>button.addEventListener('click',()=>{const search=document.getElementById('search');search.value=button.dataset.query||'';if(button.dataset.query===''){unvisitedOnly.setAttribute('aria-pressed','false');visitedOnly.setAttribute('aria-pressed','false');notesOnly.setAttribute('aria-pressed','false');unvisitedOnly.textContent='Show places not yet visited';visitedOnly.textContent='Show places already visited';notesOnly.textContent='Show places with journal notes';unvisitedOnly.classList.remove('clear-chip');visitedOnly.classList.remove('clear-chip');notesOnly.classList.remove('clear-chip')}search.dispatchEvent(new Event('input',{bubbles:true}));search.focus()}));
 </script>
 <script>// Version 248: Added Jaite Mill Historic District in Cuyahoga Valley National Park, with official NPS access and industrial-history notes. // Version 240: Added Bigelow Pioneer Cemetery, a public pioneer cemetery and prairie remnant; parking is explicitly flagged as unconfirmed.
