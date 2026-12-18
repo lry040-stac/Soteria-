@@ -6436,50 +6436,9 @@ function hydrateJournalControls(){const d=readJournal();journalReady=d!==null;do
 function updateProgress(){const main=[...document.querySelectorAll('#destination-sequence [data-id]')];const personal=[...document.querySelectorAll('#customDestinations [data-id]')];const total=main.length;const visited=main.filter(x=>x.checked).length;const remaining=Math.max(0,total-visited);const personalVisited=personal.filter(x=>x.checked).length;const notes=[...document.querySelectorAll('[data-note]')].filter(x=>x.value.trim().length>0).length;const summary=document.getElementById('progressSummary');const fill=document.getElementById('progressFill');const track=document.getElementById('progressTrack');if(summary)summary.textContent=visited+' of '+total+' guide destinations visited · '+remaining+' left to discover'+(personal.length?' · '+personalVisited+' of '+personal.length+' personal discoveries visited':'')+' · '+notes+' places with journal notes. Every checkmark marks another memory made.';if(fill)fill.style.width=(total?visited/total*100:0)+'%';if(track){track.setAttribute('aria-valuemax',String(total));track.setAttribute('aria-valuenow',String(visited));}}
 function load(){const d=readJournal();journalReady=d!==null;if(journalReady){document.querySelectorAll('[data-id]').forEach(x=>x.checked=!!d['v:'+x.dataset.id]);document.querySelectorAll('[data-note]').forEach(x=>x.value=typeof d['n:'+x.dataset.note]==='string'?d['n:'+x.dataset.note]:'')}else{document.querySelectorAll('[data-id],[data-note]').forEach(x=>x.disabled=true);journalWarning()}renderCustom();setupPhotoTools();setupCopyPasteTools();}
 function save(){const prior=readJournal();if(prior===null){journalReady=false;document.querySelectorAll('[data-id],[data-note]').forEach(x=>x.disabled=true);journalWarning();return false}let d={};Object.entries(prior).forEach(([k,v])=>{if(k.startsWith('f:')&&v===true)d[k]=true;else if(k.startsWith('v:')&&typeof v==='boolean')d[k]=v;else if((k.startsWith('n:')||k==='field:travel-notes')&&typeof v==='string')d[k]=v});/* Keep journal entries for archived discoveries that are intentionally not rendered in the active list. Visible controls below take precedence for items being edited. */document.querySelectorAll('[data-id]').forEach(x=>d['v:'+x.dataset.id]=x.checked);document.querySelectorAll('[data-note]').forEach(x=>d['n:'+x.dataset.note]=x.value);const fieldNotes=document.getElementById('fieldNotesText');if(fieldNotes)d['field:travel-notes']=fieldNotes.value;try{localStorage.setItem(KEY,JSON.stringify(d));document.getElementById('status').textContent='Saved in this browser on this device. Back up your journal regularly.';return true}catch(e){document.getElementById('status').textContent='This browser could not save locally. Use Back up journal if possible.';return false}}
-document.addEventListener('change',e=>{if(e.target.matches('[data-id],[data-note]')){save();updateProgress()}});document.addEventListener('input',e=>{if(e.target.matches('[data-id],[data-note]')){save();if(e.target.matches('[data-note]'))updateProgress()}});/* v324: remove only the exact test records the user approved: #180/#180pot and the names test, ohio, edit test pass. All other discoveries, journal entries, favorites and photos remain untouched. */
-function isConfirmedDec16TestDiscovery(p){
- return !!p&&p.id==='custom-mxqhvuri-1'&&String(p.name||'').trim()==='Test discovery'&&String(p.location||'').trim()==='Ohio'&&String(p.details||'').trim()==='Soteria edit test';
-}
-async function cleanConfirmedTestLeftovers(){
- const places=readCustom(),journal=readJournal();
- if(journal===null)return false;
- const isApproved=p=>{
-  const name=String(p.name||'').trim().toLowerCase();
-  return (p.id==='custom-mx7xic1i-1'&&String(p.name||'').trim()==='#180'&&String(p.details||'').trim()==='#180pot') || ['test','ohio','edit test pass'].includes(name) || isConfirmedDec16TestDiscovery(p);
- };
- /* If personal-discovery data cannot be read safely, leave it and its photos untouched.
-    The separately identified test-only journal marks/notes can still be cleaned. */
- const removed=Array.isArray(places)?places.filter(isApproved):[];
- const oldCustom=localStorage.getItem(CUSTOM_KEY),oldJournal=localStorage.getItem(KEY);
- const cleanedJournal={...journal};
- let journalChanged=false;
- const clearTestVisit=key=>{if(cleanedJournal[key]===true){cleanedJournal[key]=false;journalChanged=true;}};
- const clearTestNote=(key,expected)=>{if(cleanedJournal[key]===expected){cleanedJournal[key]='';journalChanged=true;}};
- clearTestVisit('v:mohicantower');
- clearTestNote('n:mohicantower','Soteria test note');
- clearTestVisit('v:moody-and-thomas-mill-site-314');
- clearTestNote('n:western-maryland-rail-trail','Test ba');
- for(const p of removed){delete cleanedJournal['v:'+p.id];delete cleanedJournal['n:'+p.id];journalChanged=true;}
- if(!removed.length&&!journalChanged)return false;
- let photoSnapshot=null;
- try{
-  await photoMigrationReady;
-  if(removed.length)photoSnapshot=await readPhotos();
-  if(removed.length)localStorage.setItem(CUSTOM_KEY,JSON.stringify(places.filter(p=>!isApproved(p))));
-  if(journalChanged)localStorage.setItem(KEY,JSON.stringify(cleanedJournal));
-  for(const p of removed)await writePhotos(p.id,[]);
-  return true;
- }catch(e){
-  try{
-   if(oldCustom===null)localStorage.removeItem(CUSTOM_KEY);else localStorage.setItem(CUSTOM_KEY,oldCustom);
-   if(oldJournal===null)localStorage.removeItem(KEY);else localStorage.setItem(KEY,oldJournal);
-   if(photoSnapshot)for(const p of removed)await writePhotos(p.id,photoSnapshot[p.id]||[]);
-  }catch(rollbackError){}
-  document.getElementById('status').textContent='The approved test cleanup could not be completed safely. Other journal data was not intentionally changed. Please back up before continuing.';
-  return false;
- }
-}
+document.addEventListener('change',e=>{if(e.target.matches('[data-id],[data-note]')){save();updateProgress()}});document.addEventListener('input',e=>{if(e.target.matches('[data-id],[data-note]')){save();if(e.target.matches('[data-note]'))updateProgress()}});/* v340: no automatic journal cleanup. Preserve Jason’s saved discoveries, notes, visited marks, favorites and photos. */
 const photoMigrationReady=migrateLegacyPhotos();
+load();updateProgress();
 const removedConfirmedTestLeftoversPromise=cleanConfirmedTestLeftovers();
 load();updateProgress();
 removedConfirmedTestLeftoversPromise.then(removed=>{if(removed){renderCustom();load();updateProgress();document.getElementById('status').textContent='Approved test entries, notes and visited marks removed from this working journal. Jason’s other discoveries, notes, visited marks, favorites and photos were preserved.';}});
