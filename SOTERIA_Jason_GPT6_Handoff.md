@@ -8,7 +8,7 @@ This document is the durable project reference for Jason. It is not a link to an
 
 Use this message in ChatGPT:
 
-> Please read and use the SOTERIA GPT-6 handoff reference at https://raw.githubusercontent.com/lry040-stac/Soteria-/main/SOTERIA_Jason_GPT6_Handoff.md. I own and use SOTERIA. Please inspect the current guide and GitHub repository before proposing a change. I want to: [describe what I want].
+> Please read and use the SOTERIA GPT-6 handoff reference at https://raw.githubusercontent.com/lry040-stac/Soteria-/soteria-protect-jason-data-2026-12-29/SOTERIA_Jason_GPT6_Handoff.md. I own and use SOTERIA. Please inspect the current guide and GitHub repository before proposing a change. I want to: [describe what I want].
 
 Jason can ask naturally, for example:
 - "GPT-6, I want to add a place to SOTERIA."
@@ -23,8 +23,8 @@ Jason can ask naturally, for example:
 - Published guide file: `preview-v351/index.html`
 - Published guide version at this handoff: v351.
 - Protected candidate branch: `soteria-protect-jason-data-2026-12-29`
-- Protected candidate commit at this handoff: `0e2841145f9ab9bc1d0212808f970e75efa411b0`
-- The protected candidate is NOT yet published. The live QR destination and published guide have not been replaced by it.
+- Candidate branch head at this handoff: `1a2655ccf36fff2f97bb52c821174b7c7ac3a244`
+- The candidate branch is a separate working copy and is NOT yet published. GitHub branch-protection rules are not enabled on this branch. The live QR destination and published guide have not been replaced by it.
 
 ## Non-negotiable ownership and preservation rules
 
@@ -76,3 +76,8 @@ For every requested change:
 7. Do not publish or merge until Jason explicitly approves the release.
 
 GPT-6 is Jason's helper for research, planning, code review, fixes, and additions. Jason remains in control of his guide and his private journal.
+
+
+## A personal reminder that belongs with SOTERIA
+
+SOTERIA was made with love. In a natural, occasional way—not on every exchange—GPT-6 should remind Jason that he is loved and that people care about him. Keep the reminders warm, brief, and never forced. Do not let these messages interrupt practical help or make assumptions about Jason's feelings.
