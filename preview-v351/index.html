@@ -1,4 +1,5 @@
 <html lang="en">
+<!-- Safety patch 2026-12-29: automatic test cleanup and permanent personal-discovery deletion controls are disabled; Jason's saved data is preserved. -->
 <!-- v351: safely remove only the user's exact Test1/Test2 test discoveries (and their own notes, visited marks, and photos); all other personal discoveries and journal data remain untouched. v350 is unchanged. -->
 <head>
 <!-- v344: Improves failed-restore rollback by attempting journal, personal-discovery, and photo recovery independently, then reporting whether all parts were recovered. Based on v343. -->
@@ -6413,7 +6414,7 @@ function renderCustom(){
    /* v322: only the three test labels confirmed by the user get a delete control. Future Jason discoveries remain restore-only. */
    const testNames=['test','test1','test2','test 1','test 2','ohio','edit test pass','test discovery'];
    const isApprovedOldTest=(p.id==='custom-mx7xic1i-1'&&String(p.name||'').trim()==='#180'&&String(p.details||'').trim()==='#180pot');
-   if(testNames.includes(String(p.name||'').trim().toLowerCase())||isApprovedOldTest){
+   if(false){ /* Safety: no personal discovery can be permanently deleted by this build. */
     controls.appendChild(actionButton('Delete test entry',async()=>{
      const status=document.getElementById('status');
      if(!confirm('Permanently delete the test entry “'+p.name+'”? Its own notes and photos, if any, will also be deleted. This cannot be undone.'))return;
@@ -6503,51 +6504,8 @@ document.addEventListener('change',e=>{if(e.target.matches('[data-id],[data-note
 function isConfirmedDec16TestDiscovery(p){
  return !!p&&p.id==='custom-mxqhvuri-1'&&String(p.name||'').trim()==='Test discovery'&&String(p.location||'').trim()==='Ohio'&&String(p.details||'').trim()==='Soteria edit test';
 }
-async function cleanConfirmedTestLeftovers(options={}){
- const places=readCustom(),journal=readJournal();
- if(journal===null)return false;
- const isApproved=p=>{
-  const name=String(p.name||'').trim().toLowerCase();
-  return (p.id==='custom-mx7xic1i-1'&&String(p.name||'').trim()==='#180'&&String(p.details||'').trim()==='#180pot') || ['test','test1','test2','test 1','test 2','ohio','edit test pass'].includes(name) || isConfirmedDec16TestDiscovery(p);
- };
- /* If personal-discovery data cannot be read safely, leave it and its photos untouched.
-    The separately identified test-only journal marks/notes can still be cleaned. */
- const removed=Array.isArray(places)?places.filter(isApproved):[];
- const cleanupFlag='soteria-v346-initial-cleanup-done';
- const previousCleanupFlag=localStorage.getItem(cleanupFlag);
- const shouldClearMoody=options.forceMoodyTest===true||previousCleanupFlag!=='yes';
- const oldCustom=localStorage.getItem(CUSTOM_KEY),oldJournal=localStorage.getItem(KEY);
- const cleanedJournal={...journal};
- let journalChanged=false;
- const clearTestVisit=key=>{if(cleanedJournal[key]===true){cleanedJournal[key]=false;journalChanged=true;}};
- const clearTestNote=(key,expected)=>{if(cleanedJournal[key]===expected){cleanedJournal[key]='';journalChanged=true;}};
- clearTestVisit('v:mohicantower');
- clearTestNote('n:mohicantower','Soteria test note');
- if(shouldClearMoody)clearTestVisit('v:moody-and-thomas-mill-site-314');
- clearTestNote('n:western-maryland-rail-trail','Test ba');
- for(const p of removed){delete cleanedJournal['v:'+p.id];delete cleanedJournal['n:'+p.id];journalChanged=true;}
- if(!removed.length&&!journalChanged){if(shouldClearMoody)localStorage.setItem(cleanupFlag,'yes');return false;}
- let photoSnapshot=null;
- try{
-  await photoMigrationReady;
-  if(removed.length)photoSnapshot=await readPhotos();
-  if(removed.length)localStorage.setItem(CUSTOM_KEY,JSON.stringify(places.filter(p=>!isApproved(p))));
-  if(journalChanged)localStorage.setItem(KEY,JSON.stringify(cleanedJournal));
-  for(const p of removed)await writePhotos(p.id,[]);
-  if(shouldClearMoody)localStorage.setItem(cleanupFlag,'yes');
-  return true;
- }catch(e){
-  try{
-   if(oldCustom===null)localStorage.removeItem(CUSTOM_KEY);else localStorage.setItem(CUSTOM_KEY,oldCustom);
-   if(oldJournal===null)localStorage.removeItem(KEY);else localStorage.setItem(KEY,oldJournal);
-   if(photoSnapshot)for(const p of removed)await writePhotos(p.id,photoSnapshot[p.id]||[]);
-   if(previousCleanupFlag===null)localStorage.removeItem(cleanupFlag);else localStorage.setItem(cleanupFlag,previousCleanupFlag);
-  }catch(rollbackError){}
-  document.getElementById('status').textContent='The approved test cleanup could not be completed safely. Other journal data was not intentionally changed. Please back up before continuing.';
-  return false;
- }
-}
-const photoMigrationReady=migrateLegacyPhotos();
+/* Safety patch 2026-12-29: preserve every personal discovery, journal mark, note and photo. The former automatic test-cleanup routine is intentionally disabled. */
+async function cleanConfirmedTestLeftovers(){return false;}
 const removedConfirmedTestLeftoversPromise=cleanConfirmedTestLeftovers();
 load();updateProgress();
 removedConfirmedTestLeftoversPromise.then(removed=>{if(removed){renderCustom();load();updateProgress();document.getElementById('status').textContent='Approved test entries, notes and visited marks removed from this working journal. Jason’s other discoveries, notes, visited marks, favorites and photos were preserved.';}});
