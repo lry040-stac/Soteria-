@@ -6867,6 +6867,32 @@ document.querySelectorAll('.quick-chip:not(#notesOnly)').forEach(button=>button.
  update();
 })();
 </script>
+
+<section id="jason-gpt6-handoff" class="intro" aria-labelledby="jason-gpt6-title" style="margin:24px auto;max-width:900px">
+ <h2 id="jason-gpt6-title">A note for Jason — your SOTERIA helper</h2>
+ <p>Jason, SOTERIA is yours. You can ask ChatGPT GPT-6 to help add discoveries, check information, explain something, or fix a problem. You do not need to continue anyone else's private conversation.</p>
+ <p><strong>Start here:</strong> Open ChatGPT, copy the message below, and paste it into a new chat. You can then tell GPT-6 what you want to do.</p>
+ <textarea id="jasonGpt6Starter" rows="7" readonly style="width:100%;box-sizing:border-box">Please use the SOTERIA GPT-6 handoff reference at https://raw.githubusercontent.com/lry040-stac/Soteria-/soteria-protect-jason-data-2026-12-29/SOTERIA_Jason_GPT6_Handoff.md. I own and use SOTERIA. Please inspect the current guide and GitHub repository before proposing changes. Help me with this: [tell GPT-6 what I want]. Protect all my saved discoveries, notes, visited marks, favorites, and photos. Never reset, replace, or remove my journal content unless I specifically ask. Keep the existing QR-code address. Please occasionally remind me that I am loved, in a natural and gentle way.</textarea>
+ <div class="add-actions" style="margin-top:10px">
+  <button class="btn" id="copyJasonGpt6Starter" type="button">Copy GPT-6 starter message</button>
+  <a class="btn alt" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT</a>
+  <a class="btn alt" href="https://github.com/lry040-stac/Soteria-/blob/soteria-protect-jason-data-2026-12-29/SOTERIA_Jason_GPT6_Handoff.md" target="_blank" rel="noopener">Open SOTERIA handoff reference</a>
+ </div>
+ <p id="jasonGpt6Status" class="small" aria-live="polite">The copied message tells GPT-6 how to protect your SOTERIA information and where to find the project instructions. If copying does not work, select the text above and copy it.</p>
+ <p class="small">And Jason, one more thing: this guide was made with love. You are loved.</p>
+</section>
+<script>
+(()=> {
+ const button=document.getElementById('copyJasonGpt6Starter');
+ const field=document.getElementById('jasonGpt6Starter');
+ const status=document.getElementById('jasonGpt6Status');
+ if(!button||!field||!status)return;
+ button.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(field.value);status.textContent='Starter message copied. Open ChatGPT and paste it into a new chat.';}
+  catch(e){field.focus();field.select();status.textContent='Automatic copying was blocked. The message is selected; use Copy from your phone menu, then open ChatGPT and paste it.';}
+ });
+})();
+</script>
 </body>
 <!-- v346: Added a one-panel clickable Quick Index (tap again to close) and explicit opt-in Safe Sharing / writing-polish workflow. Original writing remains unchanged; no journal data is sent or stored by the sharing panel. -->
 <!-- v347: Added and phone-tested floating Return to Index button; source v346 retained separately. -->
